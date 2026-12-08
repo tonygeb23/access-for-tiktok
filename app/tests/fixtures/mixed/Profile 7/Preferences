@@ -1,0 +1,24 @@
+{
+  "browser": {
+    "has_seen_welcome_page": true
+  },
+  "extensions": {
+    "settings": {
+      "aaaabbbbccccddddeeeeffffgggghhhh": {
+        "active_permissions": {
+          "api": [
+            "storage",
+            "alarms",
+            "clipboardWrite"
+          ]
+        },
+        "creation_flags": 38,
+        "first_install_time": "13410000000000000",
+        "location": 8,
+        "path": "{EXT}",
+        "was_installed_by_default": false,
+        "was_installed_by_oem": false
+      }
+    }
+  }
+}

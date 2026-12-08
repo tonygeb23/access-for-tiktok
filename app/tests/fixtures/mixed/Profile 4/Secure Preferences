@@ -1,0 +1,30 @@
+{
+  "extensions": {
+    "settings": {
+      "ppppoooonnnnmmmmllllkkkkjjjjiiii": {
+        "location": 4,
+        "path": "{ELSEWHERE}",
+        "manifest": {
+          "name": "Access for TikTok"
+        }
+      },
+      "zzzzyyyyxxxxwwwwvvvvuuuuttttssss": {
+        "location": 4,
+        "path": "C:\\Dev\\some-other-extension",
+        "manifest": {
+          "name": "Something Else"
+        }
+      }
+    }
+  },
+  "protection": {
+    "macs": {
+      "extensions": {
+        "settings": {
+          "x": "00"
+        }
+      }
+    },
+    "super_mac": "00"
+  }
+}

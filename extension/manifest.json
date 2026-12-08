@@ -1,0 +1,87 @@
+{
+  "manifest_version": 3,
+  "name": "Access for TikTok",
+  "version": "0.1.0",
+  "description": "A screen-reader-first view of TikTok on the web: videos, numbers, captions, comments and Studio, in plain lists NVDA reads well.",
+  "minimum_chrome_version": "137",
+  "permissions": [
+    "storage",
+    "alarms",
+    "clipboardWrite",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.tiktok.com/*",
+    "https://livecenter.tiktok.com/*",
+    "https://tgstudios.app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://livecenter.tiktok.com/*"
+      ],
+      "js": [
+        "hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://livecenter.tiktok.com/*"
+      ],
+      "js": [
+        "recipes.js",
+        "model.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "toggle-view": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Open or close the accessible TikTok view"
+    },
+    "go-menu": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "Go to menu: a letter for each part of TikTok"
+    },
+    "live-read": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "On a LIVE page: turn reading the chat aloud on or off"
+    },
+    "go-f": {
+      "description": "Go to For You"
+    },
+    "go-p": {
+      "description": "Go to my profile"
+    },
+    "go-s": {
+      "description": "Go to TikTok Studio"
+    },
+    "go-u": {
+      "description": "Go to Upload a video"
+    },
+    "go-m": {
+      "description": "Go to Messages"
+    },
+    "go-t": {
+      "description": "Go to Settings for my account"
+    }
+  },
+  "action": {
+    "default_title": "Access for TikTok: Alt+Shift+V for the accessible view, Alt+Shift+G to go anywhere on TikTok"
+  }
+}

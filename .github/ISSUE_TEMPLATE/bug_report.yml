@@ -1,0 +1,86 @@
+name: Something is wrong
+description: Tell us about a problem with Access for TikTok.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing Access for TikTok.
+
+        Never post passwords, private messages, or other people's names or details. For a security problem, do not use this form: see SECURITY.md.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - TikTok's website, in Chrome or Edge
+        - TikTok LIVE Studio, with the NVDA add-on
+        - The Windows program
+        - I am not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Step by step, so someone else can do the same.
+      placeholder: |
+        1. Went to TikTok's Explore page in Chrome.
+        2. Pressed Alt+Shift+V.
+        3. Pressed H.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened? What did NVDA say?
+      description: Copy NVDA's words if you can. NVDA's Speech viewer shows them. Press NVDA+N, then choose Tools, then Speech viewer.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Access for TikTok version
+      description: The website part shows it in the view's "Help and settings", under Status. The add-on shows it in NVDA's Add-on Store.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: nvda
+    attributes:
+      label: NVDA version
+      description: Press NVDA+N, then choose Help, then About.
+      placeholder: "2026.3.1"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Chrome or Edge version
+      description: Website part only. In Chrome, press Ctrl+L, type chrome://version and press Enter. The first line has it. In Edge, use edge://version.
+      placeholder: "Chrome 143"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Press Windows+R, type winver and press Enter.
+      placeholder: "Windows 11, 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Problem report (website part only)
+      description: In the accessible view, open "Help and settings" and press "Copy a problem report". Paste it here. Read it first, because it holds the address of the page you were on.
+      render: json
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: For LIVE Studio, say which screen or window you were on. If you attach NVDA's log, read it first, because it can hold chat and other things NVDA said.

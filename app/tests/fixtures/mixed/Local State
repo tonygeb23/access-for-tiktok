@@ -1,0 +1,33 @@
+{
+  "profile": {
+    "info_cache": {
+      "Default": {
+        "name": "Sam"
+      },
+      "Profile 1": {
+        "name": "Work"
+      },
+      "Profile 2": {
+        "name": "Old style"
+      },
+      "Profile 3": {
+        "name": "Broken"
+      },
+      "Profile 4": {
+        "name": "Other copy"
+      },
+      "Profile 5": {
+        "name": "Developer"
+      },
+      "Profile 6": {
+        "name": "Number reasons"
+      },
+      "Profile 8": {
+        "name": "Listed but gone"
+      },
+      "Guest Profile": {
+        "name": "Guest"
+      }
+    }
+  }
+}

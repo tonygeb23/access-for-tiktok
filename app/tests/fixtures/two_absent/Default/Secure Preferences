@@ -1,0 +1,15 @@
+{
+  "extensions": {
+    "settings": {}
+  },
+  "protection": {
+    "macs": {
+      "extensions": {
+        "settings": {
+          "x": "00"
+        }
+      }
+    },
+    "super_mac": "00"
+  }
+}

@@ -1,0 +1,43 @@
+name: An idea
+description: Suggest something Access for TikTok could do, or do better.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the idea. Never post passwords, private messages, or other people's names or details.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - TikTok's website, in Chrome or Edge
+        - TikTok LIVE Studio, with the NVDA add-on
+        - The Windows program
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to do?
+      description: Say what you are trying to get done on TikTok, not how Access for TikTok should do it.
+      placeholder: I want to hear who sent a gift, without the chat being read.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What happens now?
+      description: How do you do it today, if you can? What gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How you would like it to work. Keys, words, what NVDA should say.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?

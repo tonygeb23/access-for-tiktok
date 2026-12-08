@@ -1,0 +1,7 @@
+# Built artefacts: the Setup, the zip, the feed and the signed manifest.
+dist/
+build/
+*.spec
+__pycache__/
+*.pyc
+.pytest_cache/

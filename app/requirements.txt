@@ -1,0 +1,12 @@
+# The program
+wxPython==4.2.5
+velopack==1.2.0  # installs updates to the program
+cryptography>=46
+accessible_output2
+pywin32          # the tests' private desktop (win32service, win32process); not bundled
+
+# Building and testing
+pyinstaller>=6.14
+Pillow           # draws the icon at build time; not bundled
+pytest
+comtypes         # the window test reads names through MSAA; not bundled

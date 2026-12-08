@@ -1,0 +1,24 @@
+{
+  "extensions": {
+    "settings": {
+      "ghbmnnjooekpmoecnnnilnnbdlolhkhi": {
+        "location": 1,
+        "path": "ghbmnnjooekpmoecnnnilnnbdlolhkhi\\1.98.1_0",
+        "manifest": {
+          "name": "Google Docs Offline",
+          "version": "1.98.1"
+        }
+      }
+    }
+  },
+  "protection": {
+    "macs": {
+      "extensions": {
+        "settings": {
+          "x": "00"
+        }
+      }
+    },
+    "super_mac": "00"
+  }
+}

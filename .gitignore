@@ -1,0 +1,37 @@
+# Built files: made by the build scripts, never committed.
+dist/
+build/
+*.nvda-addon
+*.nupkg
+*.exe
+*.zip
+
+# Python and Node leftovers.
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+
+# LIVE Studio structure dumps: they hold the streamer's own account, title and chat.
+livestudio/dumps/
+
+# Test output.
+tests/health-report.json
+tests/*.log
+
+# Secrets never live here, but just in case.
+*.pem
+*.key
+.env
+
+# Weekly health check reports (written on this computer).
+health-reports/
+
+# Private material: the maintainer's own files, never published.
+private/
+
+# Local release settings (server login and folders), wherever they are kept.
+release.local.json
+
+# Words the app tests also check for, kept on this computer only.
+app/tests/private_words.txt

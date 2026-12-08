@@ -1,0 +1,11 @@
+# Text files are stored with LF line endings, and checked out with LF too.
+* text=auto eol=lf
+
+# Never change these: they are not text.
+*.ico binary
+*.png binary
+*.jpg binary
+*.nvda-addon binary
+*.zip binary
+*.exe binary
+*.nupkg binary

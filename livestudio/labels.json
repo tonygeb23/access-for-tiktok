@@ -1,0 +1,1374 @@
+{
+ "version": "1.41.2",
+ "generated": "2026-12-07",
+ "matchKeys": {
+  "tag": "IA2 attribute tag.",
+  "classPrefix": "a class token equal to PREFIX + '-' + exactly 6 chars from [A-Za-z0-9_] (the CSS-module hash; no hash seen so far contains '-'). Compare the whole prefix, so 'live-btn' does not match 'live-btn-duration-XS20Vy'.",
+  "class": "an exact class token with no hash (tt-live-* vendor classes). Never strip a 'hash' from tt-live-* tokens: tt-live-TabsV4 would look like one.",
+  "pluginClassPrefix": "plugin CSS tokens look like _name_hash_line (for example _tool-item_86fhg_115); match tokens that start with '_name_'.",
+  "noOwnClass": "the element's only class is tt-live-ButtonV4 (no hashed class).",
+  "id / parentId / ancestorId": "exact IA2 id on the element, its parent, or any ancestor.",
+  "parentClassPrefix / ancestorClassPrefix / childClassPrefix": "classPrefix test on the parent, any ancestor, or any child. Chromium prunes some class-only divs from NVDA's tree, so prefer ancestor tests to parent tests.",
+  "childTag / lacksChildTag": "has, or has no, child with this tag.",
+  "xmlRole": "IA2 xml-roles value.",
+  "hasText": "false = the element has no text descendants.",
+  "parentOfText": "true = the element has a direct text child.",
+  "scope + index / indexFromEnd": "0-based position, in document order, among the elements described by scope that also pass the other tests.",
+  "name": "exact English label LIVE Studio shows when labelSource is 'app'. When labelSource is 'descriptive' LIVE Studio shows no text for this control and the name describes what it does.",
+  "altName / stateRule": "the label for the other state, and how to tell which applies.",
+  "nameSuffix / nameFrom / namePrefix": "text to append, or where to take the name from.",
+  "seenInDump": "true if the control is in the 2026-12-07 20:06 NVDA dump of the idle main window."
+ },
+ "labels": [
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "notice-container",
+    "ancestorClassPrefix": "title-end"
+   },
+   "name": "Notification center",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "nameSuffix": "unread count: text of the sibling div with class tt-live-badge-v4 (shows 99+ above 99); absent when 0"
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "class": "tt-live-tooltipV2",
+    "childClassPrefix": "notice-wrapper"
+   },
+   "name": "Notification center",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "Focusable tooltip wrapper; NVDA focus lands here and its own name is only the badge number. Send clicks to the inner notice-container button."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "button",
+    "parentClassPrefix": "wrapper",
+    "ancestorClassPrefix": "title-end"
+   },
+   "name": "Studio Assistant",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "The parent span carries aria-label 'Studio Assistant'. Present only when the feature is on."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorClassPrefix": "title-end",
+    "lacksChildTag": "img",
+    "scope": "class-less buttons in title-end BEFORE the account button (the one with an img child)",
+    "index": 0
+   },
+   "name": "Support & Feedback",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorClassPrefix": "title-end",
+    "lacksChildTag": "img",
+    "scope": "class-less buttons in title-end BEFORE the account button",
+    "index": 1
+   },
+   "name": "Settings",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "Opens the Settings window (html/popup) on its Video page. Only in the signed-in main mode. May sit inside a red-dot Badge wrapper."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorClassPrefix": "title-end",
+    "childTag": "img"
+   },
+   "name": "Your account",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "Opens the account menu. Its items 'Log out' and 'Switch accounts' are dangerous."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorClassPrefix": "title-end",
+    "scope": "class-less buttons in title-end AFTER the account button",
+    "index": 0
+   },
+   "name": "Minimize",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": true,
+   "note": "No text in the app. Minimizes the main window."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorClassPrefix": "title-end",
+    "scope": "class-less buttons in title-end AFTER the account button, only when there are 3",
+    "index": 1
+   },
+   "name": "Maximize",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "altName": "Restore",
+   "seenInDump": true,
+   "stateRule": "No DOM state; only the icon swaps. Compare the window rectangle with the screen to choose Maximize or Restore."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorClassPrefix": "title-end",
+    "scope": "class-less buttons in title-end AFTER the account button",
+    "indexFromEnd": 0
+   },
+   "name": "Close",
+   "role": "button",
+   "risk": "dangerous",
+   "labelSource": "descriptive",
+   "seenInDump": true,
+   "note": "Hides to the tray, or asks 'Close LIVE Studio?' and quits; while LIVE or recording it starts the exit flow."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "class": "tt-live-SegmentedItemV4",
+    "ancestorId": "SourceSlot",
+    "xmlRole": "tab",
+    "scope": "tabs in the orientation tablist",
+    "index": 0
+   },
+   "name": "Portrait",
+   "role": "tab",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "Changes the stream orientation and scene set. Disabled while LIVE or recording. The Dual layout tab exists only when dual canvas is available."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "class": "tt-live-SegmentedItemV4",
+    "ancestorId": "SourceSlot",
+    "xmlRole": "tab",
+    "scope": "tabs in the orientation tablist",
+    "index": 1
+   },
+   "name": "Landscape",
+   "role": "tab",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "Changes the stream orientation and scene set. Disabled while LIVE or recording. The Dual layout tab exists only when dual canvas is available."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "class": "tt-live-SegmentedItemV4",
+    "ancestorId": "SourceSlot",
+    "xmlRole": "tab",
+    "scope": "tabs in the orientation tablist",
+    "index": 2
+   },
+   "name": "Dual layout",
+   "role": "tab",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "Changes the stream orientation and scene set. Disabled while LIVE or recording. The Dual layout tab exists only when dual canvas is available. Always disabled in Mobile view (tooltip 'Dual layout is not available in mobile view'), though the 20:06 dump did not show it as unavailable."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "sceneMoreActionButton"
+   },
+   "name": "Scene options",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": true,
+   "note": "Opens the current scene's menu: Rename, Add/Change theme, Duplicate scene, Switch layout, Delete scene, Unlock, Project LIVE view, Move to top, Set hotkey. Delete scene, Switch layout and theme changes are dangerous."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "class": "tt-live-btnv2",
+    "ancestorClassPrefix": "source-item"
+   },
+   "name": "Settings",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Source row button (a ButtonV2); exists only while the mouse is over the row. Opens that source's settings."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorClassPrefix": "source-item",
+    "scope": "class-less buttons in one source row while it is hovered",
+    "index": 0
+   },
+   "name": "Hide",
+   "role": "button",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "altName": "Show",
+   "seenInDump": false,
+   "stateRule": "'Show' when the source is hidden; a hidden source keeps this button without hover. If a row shows only ONE class-less button without hover, it is 'Show' (hidden source) or 'Unlock' (locked source). The hidden/locked state class sits on a div that Chromium prunes, so say 'Show or Unlock' until a probe proves which. Exception: in a locked template scene (inferred from its tooltip 'To unlock the source, you need to unlock the scene first') the row has NO Hide button and always shows the Lock/Unlock button, so a lone class-less button there is Lock/Unlock."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorClassPrefix": "source-item",
+    "scope": "class-less buttons in one source row while it is hovered",
+    "index": 1
+   },
+   "name": "Lock",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "altName": "Unlock",
+   "seenInDump": false,
+   "stateRule": "'Unlock' when the source is locked; a locked source keeps this button without hover."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorClassPrefix": "scene-source-panel",
+    "scope": "class-less buttons in the Scenes popover header (opened from the scene name)",
+    "indexFromEnd": 0
+   },
+   "name": "Add scene",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Opens the scene template window (html/modal). If Chromium prunes scene-source-panel, use: the last class-less button above the first scene-item row in the popover."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorClassPrefix": "scene-source-panel",
+    "scope": "class-less buttons in the Scenes popover header, only when there are 2",
+    "index": 0
+   },
+   "name": "List view",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "altName": "Grid view",
+   "seenInDump": false,
+   "stateRule": "The tooltip and icon name the layout NOW showing; a click switches to the other one (list showing -> 'List view'). Inside the popover's scene-source-panel: content div scene-source-content-list = 'List view', scene-source-content-grid = 'Grid view'. List is the default and is remembered between runs. The add-on may say 'Layout: List view'."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "settingsMenuButton"
+   },
+   "name": "Settings",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "Mobile-view canvas menu: 'Clear display' / 'Show display' and 'Open another chat'. NOT the Settings window; the add-on may say 'Mobile view settings'."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "controller-button",
+    "ancestorId": "streaming-options"
+   },
+   "name": "Enhance with effects, makeup, and more",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "Opens the Enhance popover; choices inside change what viewers see."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "effect-icon",
+    "ancestorId": "streaming-options"
+   },
+   "name": "Sound effects",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "Opens the Sound effects popover; a sound played there is heard by viewers."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "effect-icon-wrapper",
+    "ancestorId": "streaming-options"
+   },
+   "name": "Dynamic effects",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "A div, not a button; the click must reach this div (mouse click at its centre)."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "class": "tt-live-tooltipV2",
+    "ancestorId": "streaming-options"
+   },
+   "name": null,
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "nameFrom": "the control inside it (use that control's entry)",
+   "note": "Focusable wrappers around Enhance, Sound effects, Dynamic effects and Recording gallery. Tab can land on the wrapper; forward activation to the child."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "parentId": "streaming-options",
+    "scope": "class-less buttons that are direct children of #streaming-options (the More button sits inside more-anchor and is excluded)",
+    "index": 0
+   },
+   "name": "Mobile preview",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "stateRule": "TWO such buttons: first = Mobile preview, second = Record. ONE: it is Record if highlight-btn is present, or if the Dual layout tab is selected, or during co-host or a multi-guest layout (Mobile preview is not rendered then); otherwise it is Mobile preview (Record collapsed into More). Tie-break: the Mobile preview icon is smaller (27x28 px vs 31x30 px at 150% scale)."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "parentId": "streaming-options",
+    "scope": "class-less direct children of #streaming-options",
+    "index": 1
+   },
+   "name": "Record",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "Starts local recording, or stops it while recording (no DOM state; the tooltip shows the elapsed time). Viewers are not affected."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "highlight-btn",
+    "ancestorId": "streaming-options"
+   },
+   "name": "Highlight",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "altName": "Instant replay",
+   "seenInDump": true,
+   "stateRule": "'Instant replay' when #streaming-options has a token operation-wrapper-with-replay-XXXXXX, otherwise 'Highlight'. The label, that class and the replay-btn button all follow the same setting. The 20:06 dump has the class, so there the button is 'Instant replay'. Hotkey Ctrl+H."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "replay-btn",
+    "ancestorId": "streaming-options"
+   },
+   "name": "Recording gallery",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": true,
+   "note": "Hotkey Ctrl+G. 'Show on LIVE' inside the gallery is dangerous."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "parentClassPrefix": "more-anchor"
+   },
+   "name": "More",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": true,
+   "note": "Opens the More menu: LIVE preview on/off, 'Mark up', and every tool collapsed out of the bar."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "ancestorId": "audio-sliders-group",
+    "ancestorClassPrefix": "tooltip-container"
+   },
+   "name": "Audio mixer",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "First control in #audio-sliders-group. Opens the Audio mixer popover (or the Audio Mixer Pro window). This group's children did not appear in the 20:06 dump; see the map."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorId": "audio-sliders-group",
+    "scope": "class-less buttons in #audio-sliders-group that are NOT inside tooltip-container",
+    "index": 0
+   },
+   "name": "Mute audio",
+   "role": "button",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "altName": "Unmute audio",
+   "seenInDump": false,
+   "stateRule": "State is only in the icon. Track it in the add-on or read it from the Audio mixer rows."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "noOwnClass": true,
+    "ancestorId": "audio-sliders-group",
+    "scope": "class-less buttons in #audio-sliders-group that are NOT inside tooltip-container",
+    "index": 1
+   },
+   "name": "Mute microphones",
+   "role": "button",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "altName": "Unmute microphones",
+   "seenInDump": false,
+   "stateRule": "State is only in the icon; same as Mute audio."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "live-btn",
+    "ancestorId": "streaming-options"
+   },
+   "name": "Go LIVE",
+   "role": "button",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "seenInDump": true,
+   "stateRule": "Keep the app's name while idle. When the button also has a token living-XXXXXX its name is the LIVE duration HH:MM:SS (ending in 'Resume' when paused) and a click opens the End/Pause menu; announce 'LIVE, <time>' and do not speak every name change.",
+   "note": "Can go LIVE with no settings panel (fast go live). Put the add-on's confirmation on this button. The living-* token and the timer appear only once the LIVE duration is above 0; while starting, the button still reads 'Go LIVE' and shows a spinner. The button can also be unavailable (disabled), for example for a banned account; say so."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "overlay-icon",
+    "ancestorClassPrefix": "overlay-header-right",
+    "indexFromEnd": 0
+   },
+   "name": "Close",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "Closes the Notification center popover. overlay-icon is also used on the Back svg, so match tag=button."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "overlay-icon",
+    "ancestorClassPrefix": "overlay-header-right",
+    "scope": "only when there are 2 buttons",
+    "index": 0
+   },
+   "name": "Mark all as read",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "class": "tt-live-btnv2",
+    "ancestorId": "live-chat",
+    "ancestorClassPrefix": "liveChatOptionsEnd"
+   },
+   "name": "Star Comment",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Shown only when the account has Star Comment (in the float, also only while unlocked). A ButtonV2 (class tt-live-btnv2), NOT a title-action-button."
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "button",
+    "class": "tt-live-btnv2",
+    "ancestorId": "live-chat",
+    "ancestorClassPrefix": "liveChatOptionsEnd"
+   },
+   "name": "Star Comment",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Shown only when the account has Star Comment (in the float, also only while unlocked). A ButtonV2 (class tt-live-btnv2), NOT a title-action-button."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "title-action-button",
+    "ancestorId": "live-chat",
+    "scope": "title-action-button buttons in the docked chat header, document order",
+    "index": 0
+   },
+   "name": "Chat settings",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "No text in the app. Opens the Settings window on its Chat page (or Real-time assist)."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "title-action-button",
+    "ancestorId": "live-chat",
+    "scope": "title-action-button buttons in the docked chat header, document order",
+    "index": 1
+   },
+   "name": "Detach",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Pops LIVE chat out into the liveChatFloat window (same as Ctrl+Alt+O)."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "title-action-button",
+    "ancestorId": "live-chat",
+    "scope": "title-action-button buttons in the docked chat header, document order",
+    "index": 2
+   },
+   "name": "Close chat",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Only in Mobile view (phase 2). Disabled tooltip: 'Second chat stays open when Clear display is on.'"
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "button",
+    "classPrefix": "title-action-button",
+    "ancestorId": "live-chat",
+    "scope": "title-action-button buttons in the float chat title bar, document order",
+    "index": 0
+   },
+   "name": "Lock panel",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "altName": "Unlock panel",
+   "seenInDump": false,
+   "stateRule": "'Unlock panel' when locked. Locked = the Dock button (index 2) is unavailable. Locking makes the window click-through and hides the chat input."
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "button",
+    "classPrefix": "title-action-button",
+    "ancestorId": "live-chat",
+    "scope": "title-action-button buttons in the float chat title bar",
+    "index": 1
+   },
+   "name": "Chat settings",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "Dropdown: Appearance, Background opacity, Content opacity, Content size, Extended chat, Group layout, More chat settings."
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "button",
+    "classPrefix": "title-action-button",
+    "ancestorId": "live-chat",
+    "scope": "title-action-button buttons in the float chat title bar",
+    "index": 2
+   },
+   "name": "Dock",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Closes the float and docks chat back into the main window."
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "button",
+    "classPrefix": "title-action-button",
+    "ancestorId": "live-chat",
+    "scope": "title-action-button buttons in the float chat title bar",
+    "index": 3
+   },
+   "name": "Close chat",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Only in Mobile view (phase 2)."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "menu-icon",
+    "ancestorId": "comment-list"
+   },
+   "name": "Message options",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "Exists only while the mouse is over that message. Its click handler is on the img inside, so click the centre with the mouse, or right-click the message row (same menu)."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "delete-btn",
+    "ancestorClassPrefix": "pin-comment-card",
+    "hasText": false
+   },
+   "name": "Unpin comment",
+   "role": "button",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "X on the pinned comment card; unpins for all viewers. Star Comment cards reuse delete-btn with visible text 'Report'; those already have a name."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "icon-wrapper",
+    "ancestorClassPrefix": "retry-wrapper",
+    "index": 0
+   },
+   "name": "Resend",
+   "role": "button",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Sends your own failed comment again."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "icon-wrapper",
+    "ancestorClassPrefix": "retry-wrapper",
+    "index": 1
+   },
+   "name": "Dismiss",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "X next to Resend on a failed comment (inferred: removes the failed comment locally)."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "class": "tt-live-comment-input-emoji-button"
+   },
+   "name": "Click to add emojis",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "class": "tt-live-editor-textarea"
+   },
+   "name": "Add comment",
+   "role": "edit",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "contentEditable; Enter posts to viewers (max 150 characters). The placeholder may read 'Sub-only chats' or 'Super Fan-only chat'; disabled with 'Add comments during LIVE' when not LIVE."
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "button",
+    "classPrefix": "menu-icon",
+    "ancestorId": "comment-list"
+   },
+   "name": "Message options",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "Exists only while the mouse is over that message. Its click handler is on the img inside, so click the centre with the mouse, or right-click the message row (same menu)."
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "div",
+    "classPrefix": "delete-btn",
+    "ancestorClassPrefix": "pin-comment-card",
+    "hasText": false
+   },
+   "name": "Unpin comment",
+   "role": "button",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "X on the pinned comment card; unpins for all viewers. Star Comment cards reuse delete-btn with visible text 'Report'; those already have a name."
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "button",
+    "classPrefix": "icon-wrapper",
+    "ancestorClassPrefix": "retry-wrapper",
+    "index": 0
+   },
+   "name": "Resend",
+   "role": "button",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Sends your own failed comment again."
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "button",
+    "classPrefix": "icon-wrapper",
+    "ancestorClassPrefix": "retry-wrapper",
+    "index": 1
+   },
+   "name": "Dismiss",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "X next to Resend on a failed comment (inferred: removes the failed comment locally)."
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "div",
+    "class": "tt-live-comment-input-emoji-button"
+   },
+   "name": "Click to add emojis",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "div",
+    "class": "tt-live-editor-textarea"
+   },
+   "name": "Add comment",
+   "role": "edit",
+   "risk": "dangerous",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "contentEditable; Enter posts to viewers (max 150 characters). The placeholder may read 'Sub-only chats' or 'Super Fan-only chat'; disabled with 'Add comments during LIVE' when not LIVE."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "detachBtn",
+    "ancestorId": "liveDataSlot"
+   },
+   "name": "Detach",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Pops the LIVE performance module out to the liveDataFloat window."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "noDrag"
+   },
+   "name": "Back",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "Back arrow in the expanded 'LIVE metrics' overlay; returns to the compact view."
+  },
+  {
+   "window": "liveDataFloat",
+   "match": {
+    "tag": "button",
+    "ancestorClassPrefix": "title-extension",
+    "scope": "buttons inside the li items of ul.title-extension, document order",
+    "index": 0
+   },
+   "name": "Lock",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "altName": "Unlock",
+   "stateRule": "'Unlock' when locked. Locked = the Expand and Close buttons are unavailable."
+  },
+  {
+   "window": "liveDataFloat",
+   "match": {
+    "tag": "button",
+    "ancestorClassPrefix": "title-extension",
+    "scope": "buttons inside the li items of ul.title-extension, document order",
+    "index": 1
+   },
+   "name": "Expand",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "altName": "Minimize",
+   "stateRule": "Inferred: 'Minimize' while the expanded 'LIVE metrics' dashboard (main#live-data-float) is showing."
+  },
+  {
+   "window": "liveDataFloat",
+   "match": {
+    "tag": "button",
+    "ancestorClassPrefix": "title-extension",
+    "scope": "buttons inside the li items of ul.title-extension, document order",
+    "index": 2
+   },
+   "name": "Settings",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "Appearance menu: Background opacity, Content opacity, Content size."
+  },
+  {
+   "window": "liveDataFloat",
+   "match": {
+    "tag": "button",
+    "ancestorClassPrefix": "title-extension",
+    "scope": "buttons inside the li items of ul.title-extension, document order",
+    "index": 3
+   },
+   "name": "Close",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "Closes the float and docks the LIVE data module back into the main window."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "class": "tt-live-contentHeaderV4__corner__button"
+   },
+   "name": "Close",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "X in every V4 dialog header (LIVE settings, Settings window, Edit audio, feedback survey, share panel)."
+  },
+  {
+   "window": "popup",
+   "match": {
+    "tag": "button",
+    "class": "tt-live-contentHeaderV4__corner__button"
+   },
+   "name": "Close",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "X in every V4 dialog header (LIVE settings, Settings window, Edit audio, feedback survey, share panel)."
+  },
+  {
+   "window": "popupMulti",
+   "match": {
+    "tag": "button",
+    "class": "tt-live-contentHeaderV4__corner__button"
+   },
+   "name": "Close",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "X in every V4 dialog header (LIVE settings, Settings window, Edit audio, feedback survey, share panel)."
+  },
+  {
+   "window": "modal",
+   "match": {
+    "tag": "button",
+    "class": "tt-live-contentHeaderV4__corner__button"
+   },
+   "name": "Close",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "X in every V4 dialog header (LIVE settings, Settings window, Edit audio, feedback survey, share panel)."
+  },
+  {
+   "window": "liveEndFeedback",
+   "match": {
+    "tag": "button",
+    "class": "tt-live-contentHeaderV4__corner__button"
+   },
+   "name": "Close",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "X in every V4 dialog header (LIVE settings, Settings window, Edit audio, feedback survey, share panel)."
+  },
+  {
+   "window": "popupEntry",
+   "match": {
+    "tag": "button",
+    "class": "tt-live-contentHeaderV4__corner__button"
+   },
+   "name": "Close",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "X in every V4 dialog header (LIVE settings, Settings window, Edit audio, feedback survey, share panel)."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "ai-generate-btn",
+    "ancestorId": "ready-to-go-live-container"
+   },
+   "name": "Generate with AI",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Writes a title with AI into the title box (applied only by Go LIVE or Save)."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "cover-radio-item",
+    "ancestorId": "ready-to-go-live-container",
+    "index": 0
+   },
+   "name": "Auto-capture after you go LIVE",
+   "role": "radio button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "stateRule": "Checked when it also has a token active-XXXXXX; unavailable when it has disable-XXXXXX."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "cover-radio-item",
+    "ancestorId": "ready-to-go-live-container",
+    "index": 1
+   },
+   "name": "Choose an image from your computer",
+   "role": "radio button",
+   "risk": "safe",
+   "labelSource": "app",
+   "seenInDump": false,
+   "note": "Opens a file picker; the chosen image uploads to TikTok right away."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "pluginClassPrefix": "_title-bar-buttons_",
+    "scope": "the button inside (or carrying) _title-bar-buttons_"
+   },
+   "name": "Close",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "note": "Closes the LIVE summary (plugin-end-live)."
+  },
+  {
+   "window": "popup",
+   "match": {
+    "tag": "button",
+    "classPrefix": "clearBtn",
+    "ancestorClassPrefix": "field"
+   },
+   "name": "Clear hotkey",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "nameSuffix": "the action's label (div.label text in the same hot-key-<ACTION> row)",
+   "note": "Settings > Hotkeys: clears that action's key combination."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "audio-icon",
+    "ancestorClassPrefix": "operation-group"
+   },
+   "name": "Mute",
+   "role": "button",
+   "risk": "dangerous",
+   "labelSource": "descriptive",
+   "altName": "Unmute",
+   "seenInDump": false,
+   "nameSuffix": "the device name (device-name text in the same row)",
+   "stateRule": "State is only in the icon."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "button",
+    "classPrefix": "setting-icon",
+    "ancestorClassPrefix": "operation-group"
+   },
+   "name": "Device settings",
+   "role": "button",
+   "risk": "safe",
+   "labelSource": "descriptive",
+   "seenInDump": false,
+   "nameSuffix": "the device name",
+   "note": "Mics and hardware speakers: a dropdown 'General settings' / 'Audio effects'. Other rows open the Edit dialog directly."
+  }
+ ],
+ "roleFixes": [
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "tool-item"
+   },
+   "role": "button",
+   "nameFrom": "text of the child span 'text'",
+   "note": "Tools panel items (Co-host, Multi-guest, LIVE Goal, Interactive Games, Viewer Wishes, Play Together, Fan Club, Playbook, LIVE Events, Promote ...). Not focusable; click the centre. aria-disabled marks unavailable items; a badge div may hold a count or a dot. Opening any of them is safe."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "pluginClassPrefix": "_tool-item_"
+   },
+   "role": "button",
+   "nameFrom": "text",
+   "note": "Plugin-built tool items: Poll & Gift vote, Gift Gallery."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "modeTitle"
+   },
+   "role": "button",
+   "nameFrom": "text ('Mobile view' or 'Studio view')",
+   "namePrefix": "View mode: ",
+   "note": "Opens the view-mode dropdown (Studio view, Mobile view, Director mode). Switching mode is treated as dangerous (inferred)."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "title",
+    "ancestorId": "SourceSlot",
+    "parentOfText": true
+   },
+   "role": "button",
+   "nameFrom": "text (current scene name)",
+   "namePrefix": "Scene: ",
+   "note": "Opens the scene list popover. Picking a scene there changes what viewers see. 'title' is a generic prefix: require ancestor #SourceSlot and a direct text child."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "source-item"
+   },
+   "role": "list item",
+   "nameFrom": "text (source name)",
+   "note": "Click selects; double-click opens settings; right-click opens the source menu."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "scene-item"
+   },
+   "role": "list item",
+   "nameFrom": "text",
+   "risk": "dangerous",
+   "note": "Scenes popover row; clicking it switches the live scene."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "overlay-back"
+   },
+   "role": "button",
+   "nameFrom": "text ('Back')"
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "li",
+    "classPrefix": "list-item",
+    "ancestorClassPrefix": "overlay-body"
+   },
+   "role": "button",
+   "nameFrom": "text (title, body, time)",
+   "note": "Notification row; opens its detail view and marks it read."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "class": "tt-live-dropdown-option"
+   },
+   "role": "menu item",
+   "nameFrom": "text of tt-live-dropdown-option-label",
+   "note": "Generic V4 dropdown item. In the live-button menu: 'End LIVE', 'Pause LIVE', 'Resume LIVE' (all dangerous)."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "item",
+    "ancestorClassPrefix": "menu-container"
+   },
+   "role": "menu item",
+   "nameFrom": "text",
+   "note": "Chat message menu: Reply, See translation, Pin comment (dangerous), Mute account (dangerous), Block account (dangerous), Report (dangerous), Copy."
+  },
+  {
+   "window": "liveChatFloat",
+   "match": {
+    "tag": "div",
+    "classPrefix": "item",
+    "ancestorClassPrefix": "menu-container"
+   },
+   "role": "menu item",
+   "nameFrom": "text",
+   "note": "Same message menu in the float."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "dropdown-item",
+    "ancestorClassPrefix": "source-context-menu"
+   },
+   "role": "menu item",
+   "nameFrom": "text of the 'title' child",
+   "note": "Source right-click menu. 'Delete' and every layout change are dangerous."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "topic-display",
+    "ancestorId": "ready-to-go-live-container"
+   },
+   "role": "button",
+   "nameFrom": "text ('Add topic' or the chosen topics)",
+   "namePrefix": "Topic: "
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "classPrefix": "title-item",
+    "ancestorId": "liveDataSlot"
+   },
+   "role": "tab",
+   "nameFrom": "text (only the active tab shows text)",
+   "note": "Top viewers / Guardian / Contributors / Creator Camp. 'title-item' is also the panel-header class elsewhere, so require #liveDataSlot."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "pluginClassPrefix": "_stat-item_"
+   },
+   "role": "button",
+   "nameFrom": "text (stat title + value)",
+   "note": "LIVE summary stats; a click opens Analytics."
+  },
+  {
+   "window": "main",
+   "match": {
+    "tag": "div",
+    "pluginClassPrefix": "_container_",
+    "ancestorId": "pollnvote-select-modal"
+   },
+   "role": "menu item",
+   "nameFrom": "text",
+   "note": "Poll menu: Quick poll, Gift vote, Custom poll."
+  },
+  {
+   "window": "popup",
+   "match": {
+    "tag": "div",
+    "classPrefix": "menuItem",
+    "ancestorId": "setting-panel"
+   },
+   "role": "tab",
+   "nameFrom": "text of menuItemText",
+   "stateRule": "selected when it also has a token selected-XXXXXX",
+   "note": "Not focusable; needs a mouse click."
+  },
+  {
+   "window": "popup",
+   "match": {
+    "tag": "div",
+    "classPrefix": "collapseHeader"
+   },
+   "role": "button",
+   "nameFrom": "text of collapseTitle",
+   "note": "Settings > Hotkeys category header."
+  },
+  {
+   "window": "popup",
+   "match": {
+    "tag": "button",
+    "xmlRole": "switch"
+   },
+   "role": "switch",
+   "nameFrom": "row label: span item-label-text in the same row",
+   "note": "tt-live-switch-v4 or tt-live-switch; state is aria-checked."
+  },
+  {
+   "window": "popupMulti",
+   "match": {
+    "tag": "button",
+    "xmlRole": "switch"
+   },
+   "role": "switch",
+   "nameFrom": "row label: div.title text in the same base-item row"
+  },
+  {
+   "window": "liveEndFeedback",
+   "match": {
+    "tag": "div",
+    "classPrefix": "rating-item"
+   },
+   "role": "radio button",
+   "nameFrom": "text",
+   "stateRule": "checked when it has a token active-XXXXXX"
+  },
+  {
+   "window": "liveEndFeedback",
+   "match": {
+    "tag": "div",
+    "classPrefix": "choice-item"
+   },
+   "role": "check box",
+   "nameFrom": "text",
+   "stateRule": "checked when it has a token active-XXXXXX"
+  },
+  {
+   "window": "modal",
+   "match": {
+    "tag": "div",
+    "classPrefix": "platform",
+    "ancestorId": "live-share-modal"
+   },
+   "role": "button",
+   "nameFrom": "text ('Link', 'QR code', ...)",
+   "risk": "dangerous"
+  }
+ ]
+}

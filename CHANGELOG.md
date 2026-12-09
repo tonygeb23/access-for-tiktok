@@ -2,7 +2,7 @@
 
 What changed in each version of Access for TikTok, newest first.
 
-## Not released yet
+## 0.2.0, beta, 8 December 2026
 
 ### TikTok's website (the browser extension)
 
@@ -11,7 +11,7 @@ What changed in each version of Access for TikTok, newest first.
 - If you turn off the extension's access to TikTok (in Firefox, or "Site access" in Chrome), Alt+Shift+V or the toolbar button asks for it again, instead of doing nothing.
 - Help and settings names the browser you use, and says how to change a key there.
 
-## 0.1.0, beta (release date to be set)
+## 0.1.0, beta, 8 December 2026
 
 The first test version.
 

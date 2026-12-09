@@ -2,7 +2,7 @@
 
 Access for TikTok makes TikTok's website and TikTok LIVE Studio usable with the NVDA screen reader.
 
-Version 0.1.0 is a beta. Testers wanted: try it, then tell us what works and what does not. It is free and open source, from TG Studios.
+Version 0.2.0 is a beta. Testers wanted: try it, then tell us what works and what does not. It is free and open source, from TG Studios.
 
 Tony Gebhard tested it in December 2026 on TikTok LIVE Studio and on TikTok's website in Chrome, with NVDA 2026.3.1 (a test version), and it works. Its automatic tests pass in Chrome, Brave and Firefox.
 
@@ -32,7 +32,7 @@ Both files are on the [Releases page](https://github.com/tonygeb23/access-for-ti
 
 ### The website part
 
-1. Download [AccessForTikTok-extension-0.1.0.zip](https://github.com/tonygeb23/access-for-tiktok/releases/latest/download/AccessForTikTok-extension-0.1.0.zip).
+1. Download [AccessForTikTok-extension-0.2.0.zip](https://github.com/tonygeb23/access-for-tiktok/releases/latest/download/AccessForTikTok-extension-0.2.0.zip).
 2. In Chrome, press Ctrl+J. Chrome's Downloads page opens.
 3. Press Tab until you hear "Show in folder", then press Enter. File Explorer opens with the zip selected.
 4. Press the Applications key and choose "Extract All".

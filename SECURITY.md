@@ -27,7 +27,7 @@ Problems in TikTok's own website or apps are TikTok's to fix. Please report thos
 
 ## Which versions get fixes
 
-Only the newest release. Right now that is 0.1.0, a beta.
+Only the newest release. Right now that is 0.2.0, a beta.
 
 ## What happens next
 

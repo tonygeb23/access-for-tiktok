@@ -9,7 +9,7 @@ The short version:
 
 TikTok's own privacy policy still covers TikTok's website and TikTok LIVE Studio. Access for TikTok does not change what TikTok collects.
 
-This page covers version 0.1.0. If a later version changes any of this, this page changes with it.
+This page covers version 0.2.0. If a later version changes any of this, this page changes with it.
 
 ## The website part (the browser extension)
 

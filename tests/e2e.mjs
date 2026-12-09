@@ -1,6 +1,7 @@
 // Access for TikTok: end-to-end test of the real extension.
 //
-// Runs the extension in a separate, headless, muted, SILENT Chrome with its own
+// Runs the extension in a separate, headless, muted, SILENT Chrome (or Brave, or
+// Firefox with --browser) with its own
 // throwaway profile, signed out of TikTok (public pages only). Every check is
 // an assertion with a name, PASS / FAIL / SKIP and details; a summary table is
 // printed at the end and the exit code is 1 if anything FAILed.
@@ -9,7 +10,8 @@
 //   node tests/e2e.mjs                      all checks; LIVE checks SKIP
 //   node tests/e2e.mjs --live=<handle>      also test the LIVE chat reader on tiktok.com/@<handle>/live
 //   node tests/e2e.mjs --live=auto          find a busy LIVE room through TikTok's LIVE search
-//   options: --handle=<profile> (default tiktok), --search=<term> (default cooking),
+//   options: --browser=chrome|brave|firefox (default chrome),
+//            --handle=<profile> (default tiktok), --search=<term> (default cooking),
 //            --only=profile,view,goto,foryou,search,video,healthwarn,live (run just those sections)
 // Takes about 3 minutes (4 with LIVE). Signed out, TikTok hides profile grids,
 // comments and video search: those checks SKIP with TikTok's reply as the reason,
@@ -18,7 +20,7 @@
 // Never speaks: see tests/lib/harness.mjs (speech recorders + data-tta-silent).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Browser, Report, parseArgs, loadRecipes, sleep, watchdog, extPath } from './lib/harness.mjs';
+import { launchBrowser, sameKeys, Report, parseArgs, loadRecipes, sleep, watchdog, extPath } from './lib/harness.mjs';
 import { SHADOW, extState, extItems, pageFixState, feedState, removeDialogs, compact, swipe, discoverLive, liveLog,
   ROBOT_REASON, ROBOT_GRACE_MS, watchRobot, traceFocus, focusTrace, sayTrace, signInState, watchFocusLock, tiktokTookFocus, clearSignIn } from './lib/checks.mjs';
 
@@ -101,20 +103,22 @@ function cardHeadings(selectors, level) {
 
 // ---------- 1. loading ----------
 async function sectionLoad() {
-  browser = await Browser.launch();
-  console.log(`Chrome ${browser.version}, headless, muted, throwaway profile ${browser.prof}`);
-  const id = await browser.loadExtension().catch((e) => { rep.add('extension loads (Extensions.loadUnpacked)', 'FAIL', e.message); return null; });
+  browser = await launchBrowser(args.browser);
+  const ff = browser.name === 'Firefox';
+  console.log(`${browser.name}: ${browser.version}, headless, muted, throwaway profile ${browser.prof}`);
+  const how = ff ? 'a temporary add-on, test copy' : 'Extensions.loadUnpacked';
+  const id = await browser.loadExtension().catch((e) => { rep.add(`extension loads (${how})`, 'FAIL', e.message); return null; });
   if (!id) throw new Error('the extension did not load');
-  rep.ok('extension loads (Extensions.loadUnpacked)', true, `id ${id}, Access for TikTok ${manifest.version}, recipes ${R.version}`);
+  rep.ok(`extension loads (${how})`, true, `id ${id}, Access for TikTok ${manifest.version}, recipes ${R.version}`);
   sw = await browser.attachServiceWorker();
-  rep.ok('extension: its service worker is running', !!sw, sw ? sw.url : 'no service worker target appeared');
+  rep.ok(`extension: its ${ff ? 'background page' : 'service worker'} is running`, !!sw, sw ? sw.url : 'no background appeared');
   if (sw) {
     console.log(`(test only) daily update check kept off during the run: ${sw.feedBlocked}`);
     const cmds = await sw.eval('return await chrome.commands.getAll();');
     const got = Object.fromEntries(cmds.map((c) => [c.name, c.shortcut]));
     const want = { 'toggle-view': 'Alt+Shift+V', 'go-menu': 'Alt+Shift+G', 'live-read': 'Alt+Shift+L' };
-    const bad = Object.entries(want).filter(([k, v]) => got[k] !== v);
-    rep.ok('extension: hotkeys registered with Chrome', !bad.length, Object.entries(want).map(([k]) => `${k}=${got[k] || 'none'}`).join(', '));
+    const bad = Object.entries(want).filter(([k, v]) => !sameKeys(got[k], v));
+    rep.ok(`extension: hotkeys registered with ${browser.name}`, !bad.length, Object.entries(want).map(([k]) => `${k}=${got[k] || 'none'}`).join(', '));
   }
   page = await browser.newPage();
   await page.enableNetwork();
@@ -153,7 +157,12 @@ async function sectionView() {
   await ensureTikTok();
   const focused = await page.evalMain(`const a = [...document.querySelectorAll('a[href]')].find((x) => x.getClientRects().length && !x.closest('#tta-jump, [role="dialog"], [aria-hidden="true"]'));
     if (!a) return null; a.setAttribute('data-tta-test-focus', '1'); a.focus(); return document.activeElement === a ? (a.getAttribute('aria-label') || a.textContent.trim()).slice(0, 60) : null;`);
+  // Signed out, TikTok's sign-in window can take focus at any moment: put it back on the link just before the key.
+  await page.evalMain(`const a = document.querySelector('[data-tta-test-focus]'); if (a && document.activeElement !== a) a.focus(); return true;`).catch(() => {});
   await page.altShift('V');
+  // Where the view will send focus back to: the link, unless TikTok's own window had taken it.
+  const cameFrom = await page.waitExt(`const d = globalThis.__TTA_DEBUG; const f = d && d.ui.open ? d.ui.lastFocus : null;
+    return d && d.ui.open ? { link: !!(f && f.hasAttribute && f.hasAttribute('data-tta-test-focus')), what: f ? f.tagName + ' ' + (f.getAttribute('aria-label') || f.textContent || '').trim().slice(0, 40) : 'nothing' } : null;`, { timeout: 6000, interval: 200 }).catch(() => null);
   const v = await page.waitMain(`${SHADOW} if (!r) return null; const d = r.querySelector('[role="dialog"]'); const ae = r.activeElement; if (!ae) return null;
     return { modal: d && d.getAttribute('aria-modal'), labelledby: d && d.getAttribute('aria-labelledby'), title: (r.getElementById('tta-title') || {}).textContent, focus: ae.tagName + ': ' + ae.textContent.trim().slice(0, 60) };`, { timeout: 6000, interval: 200 });
   rep.ok('Alt+Shift+V (a real key press) opens the view as a modal dialog', !!v && v.modal === 'true' && v.labelledby === 'tta-title' && v.title === 'Access for TikTok', v ? `role=dialog aria-modal=${v.modal} labelled by "${v.title}"` : 'the view did not open');
@@ -173,12 +182,15 @@ async function sectionView() {
   const list = await page.evalMain(`${SHADOW} const b = [...r.querySelectorAll('button')].find((x) => x.textContent.startsWith(${J(listName + ': ')}));
     if (!b) return { error: 'no button for ' + ${J(listName)} + ': ' + [...r.querySelectorAll('button')].map((x) => x.textContent).slice(0, 6).join(' | ') };
     b.click(); await new Promise((z) => setTimeout(z, 700));
+    // The view moves focus a moment after drawing; allow up to 3 s more, and say where focus was if it never came.
+    for (let i = 0; i < 30 && r.activeElement !== r.querySelector('h2'); i++) await new Promise((z) => setTimeout(z, 100));
     const h2 = r.querySelector('h2'); const its = [...r.querySelectorAll('#tta-list .item')];
-    return { h2: h2.textContent, focus: r.activeElement === h2, links: r.querySelectorAll('#tta-list .item > h3 > a[href]').length, items: its.length,
+    const ae = r.activeElement || document.activeElement;
+    return { h2: h2.textContent, focus: r.activeElement === h2, where: ae ? ae.tagName + ' ' + (ae.id || '') + ' ' + (ae.textContent || '').trim().slice(0, 30) : 'none', links: r.querySelectorAll('#tta-list .item > h3 > a[href]').length, items: its.length,
       positions: its.filter((x) => /Video \\d+ of \\d+\\./.test(x.innerText)).length, numbers: its.filter((x) => /views/.test(x.innerText)).length,
       sample: its.slice(0, 2).map((x) => x.innerText.split(String.fromCharCode(10)).filter(Boolean).join(' / ').slice(0, 160)) };`);
   rep.ok('video list: a heading names the list and its size, with focus', !list.error && new RegExp(`^${esc(listName)}: [\\d,]+ videos?$`).test(list.h2) && list.focus,
-    list.error || `"${list.h2}", focus on it: ${list.focus}`);
+    list.error || `"${list.h2}", focus on it: ${list.focus}${list.focus ? '' : ', focus was on ' + list.where}`);
   rep.ok('video list: every video is a level 3 heading with a link, numbers and its place', !list.error && list.items >= 1 && list.links === list.items && list.positions === list.items && list.numbers === list.items,
     list.error || `${list.links} headings for ${list.items} videos; ${list.sample.join(' | ')}`);
 
@@ -202,7 +214,7 @@ async function sectionView() {
       const res = { t: +v.currentTime.toFixed(2), paused: v.paused, error: v.error && v.error.code, button: b.textContent };
       if (!v.paused) b.click(); await new Promise((z) => setTimeout(z, 400));
       res.after = { paused: v.paused, button: b.textContent }; return res;`);
-    rep.ok('video view: Play plays the video (muted Chrome)', !play.error && play.t > 0.5 && !play.paused && play.button === 'Pause', J(play));
+    rep.ok('video view: Play plays the video (muted browser)', !play.error && play.t > 0.5 && !play.paused && play.button === 'Pause', J(play));
     rep.ok('video view: Pause pauses and the button says Play again', !play.error && play.after.paused && play.after.button === 'Play', play.after ? J(play.after) : play.error);
   } else rep.skip('video view: the player has a video, its buttons and a Player keys area', 'this post has no playable address (photo post)');
   if (pick.captions) {
@@ -240,7 +252,9 @@ async function sectionView() {
   rep.ok('Escape 2: back to the menu, focus on its heading', e2.open && e2.h2 === 'Menu' && e2.focusH2, J(e2));
   const e3 = await escStep();
   rep.ok('Escape 3: the view closes and TikTok\'s page is usable again (nothing inert)', !e3.open && e3.inert === 0, J(e3));
-  rep.ok('Escape 3: focus goes back to where it was before the view opened', e3.pageFocus, `before: "${focused}", now: ${e3.active}`);
+  const e3name = 'Escape 3: focus goes back to where it was before the view opened';
+  if (!e3.pageFocus && cameFrom && !cameFrom.link) rep.skip(e3name, `TikTok's own window had taken focus (${cameFrom.what}) when the key was pressed, so the view gave it back there; now: ${e3.active}`);
+  else rep.ok(e3name, e3.pageFocus, `before: "${focused}", now: ${e3.active}`);
 }
 
 // ---------- 4. Go to menu (Alt+Shift+G), arriving on Explore ----------
@@ -424,7 +438,7 @@ async function sectionHealthWarning() {
   const name = 'health: warns when TikTok sends no videos (test blocks TikTok\'s replies)';
   let blocked = await page.S('Network.setBlockedURLs', { urls: ['*tiktok.com/api/*'] }).then(() => 'urls').catch(() => null);
   if (!blocked) blocked = await page.S('Network.setBlockedURLs', { urlPatterns: [{ urlPattern: 'https://www.tiktok.com/api/*', block: true }] }).then(() => 'urlPatterns').catch(() => null);
-  if (!blocked) { rep.skip(name, 'this Chrome cannot block requests for the test'); return; }
+  if (!blocked) { rep.skip(name, 'this browser cannot block requests for the test'); return; }
   try {
     const t0 = Date.now();
     await page.go('https://www.tiktok.com/@tta-health-test-no-such-user-0000', { settle: 1000 });

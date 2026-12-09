@@ -14,6 +14,22 @@ const FEED_URL = 'https://tgstudios.app/updates/access-for-tiktok-feed.json';
 const FEED_PUBLIC_KEY = 'gqHje+cPDzEvuKKJkdBiKMtS27lH0tXdIk99rHC5wU0=';
 
 const TIKTOK = /^https:\/\/(www|livecenter)\.tiktok\.com\//;
+const SITES = ['https://www.tiktok.com/*', 'https://livecenter.tiktok.com/*'];
+// Firefox installs from its add-ons site, which updates it by itself.
+const FIREFOX = typeof browser !== 'undefined' && !!(browser.runtime && browser.runtime.getBrowserInfo);
+
+// Firefox (about:addons, Permissions) and Chrome ("Site access") let people
+// turn off the extension's access to TikTok. Without it nothing works there,
+// so a key or the toolbar button asks for it again. The ask must come straight
+// from the key press, so whether access is on is kept here, ready.
+let siteAccess = true;
+const checkAccess = () => chrome.permissions.contains({ origins: SITES }).then((ok) => { siteAccess = ok; }, () => {});
+checkAccess();
+chrome.permissions.onAdded.addListener(checkAccess);
+chrome.permissions.onRemoved.addListener(checkAccess);
+function askAccess() {
+  chrome.permissions.request({ origins: SITES }).then((ok) => { siteAccess = ok; if (ok) injectIntoOpenTabs(); }, () => {});
+}
 
 // Places a key can open even from a page that is not TikTok.
 const PLACES = {
@@ -65,6 +81,7 @@ async function deliver(tabId, msg) {
 }
 
 chrome.commands.onCommand.addListener(async (command, tab) => {
+  if (!siteAccess) { askAccess(); return; }
   const t = tab || (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
   const onTikTok = !!(t && t.id && TIKTOK.test(t.url || ''));
   const send = (msg) => deliver(t.id, msg);
@@ -78,6 +95,7 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
 // Clicking the toolbar button does the same as the hotkey: on TikTok it opens
 // or closes the view; anywhere else it opens For You.
 chrome.action.onClicked.addListener((tab) => {
+  if (!siteAccess) { askAccess(); return; }
   if (tab && tab.id && TIKTOK.test(tab.url || '')) deliver(tab.id, { type: 'toggle' });
   else chrome.tabs.create({ url: PLACES.f });
 });
@@ -85,7 +103,8 @@ chrome.action.onClicked.addListener((tab) => {
 chrome.runtime.onInstalled.addListener(() => {
   chrome.alarms.create('tta-update', { periodInMinutes: 24 * 60, delayInMinutes: 1 });
 });
-// Chrome does not start content scripts in tabs that were already open. So,
+// Chrome does not start content scripts in tabs that were already open (Firefox
+// does, and then each tab already answers). So,
 // once each time Access for TikTok starts (installed, updated, turned back on, or
 // Chrome started), it starts itself in TikTok tabs where it does not run yet.
 // Session storage is emptied each of those times, and only then.
@@ -214,7 +233,7 @@ async function checkFeed(reason) {
       }
     }
     const mine = chrome.runtime.getManifest().version;
-    if (data.latest && data.latest.version && newer(data.latest.version, mine)) {
+    if (!FIREFOX && data.latest && data.latest.version && newer(data.latest.version, mine)) {
       const update = { version: data.latest.version, url: data.latest.url, notes: data.latest.notes || '' };
       await chrome.storage.local.set({ updateAvailable: update });
       const tabs = await chrome.tabs.query({ url: 'https://www.tiktok.com/*' });

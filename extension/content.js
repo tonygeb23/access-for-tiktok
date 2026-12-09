@@ -58,6 +58,12 @@
   // On a LIVE page: say the viewer and like counts, and say the last chat message again.
   const LIVE_COUNT_KEY = 'Alt+Shift+N';
   const LIVE_LAST_KEY = 'Alt+Shift+M';
+  // The browser this runs in, for the words that name it and its keys page.
+  const UA = navigator.userAgent || '';
+  const BROWSER = /Firefox\//.test(UA) ? 'Firefox' : (navigator.brave ? 'Brave' : /Edg\//.test(UA) ? 'Edge' : /OPR\//.test(UA) ? 'Opera' : 'Chrome');
+  const SHORTCUTS_HOW = BROWSER === 'Firefox'
+    ? 'go to about:addons, press the "Tools for all add-ons" button, and choose Manage Extension Shortcuts'
+    : `go to ${({ Brave: 'brave', Edge: 'edge', Opera: 'opera' })[BROWSER] || 'chrome'}://extensions/shortcuts`;
 
   // ---------- storage (chrome.storage when installed, localStorage when injected for testing) ----------
   const hasChrome = !!(globalThis.chrome && chrome.storage && chrome.storage.local);
@@ -1120,10 +1126,14 @@
     const host = document.createElement('div');
     host.id = 'tta-jump';
     const sr = host.attachShadow({ mode: 'open' });
-    sr.innerHTML = `<style>
+    const css = document.createElement('style');
+    css.textContent = `
       button{position:fixed;left:-10000px;top:0;z-index:2147483646;font:600 18px/1.3 system-ui,sans-serif;padding:10px 16px;background:#000;color:#fff;border:3px solid #ffd400;border-radius:6px}
-      button:focus{left:8px;top:8px;outline:3px solid #ffd400;outline-offset:2px}
-    </style><button type="button">Access for TikTok: open the accessible view (${HOTKEY})</button>`;
+      button:focus{left:8px;top:8px;outline:3px solid #ffd400;outline-offset:2px}`;
+    const jb = document.createElement('button');
+    jb.type = 'button';
+    jb.textContent = `Access for TikTok: open the accessible view (${HOTKEY})`;
+    sr.append(css, jb);
     // Opens what Alt+Shift+V opens (a LIVE page's chat). While the view is open
     // the button is set aside with the rest of the page; if it is reached anyway,
     // it only takes you back into the view, never replacing the screen you are on.
@@ -1494,7 +1504,7 @@
   // ---------- Go to: a letter for each part of TikTok ----------
   // Alt+Shift+G opens this menu on any TikTok page. A letter goes straight
   // there; arrows and Enter work too. The same places can get their own keys
-  // at chrome://extensions/shortcuts.
+  // on the browser's extension shortcuts page (SHORTCUTS_HOW).
   function placeList() {
     const me = state.me && state.me.uniqueId;
     const P = R.places;
@@ -2709,7 +2719,7 @@
       el('h3', null, 'Going LIVE'),
       el('ul', null,
         el('li', { class: 'text' }, 'TikTok\'s website cannot broadcast by itself. You go LIVE from TikTok LIVE Studio, TikTok\'s desktop app (no stream key needed), from the phone app, or from OBS with a stream key if TikTok has given your account one.'),
-        el('li', { class: 'text' }, 'While you are LIVE, open your own LIVE page in Chrome to hear and answer your chat here. Its sound stays muted so it does not echo into your stream.'),
+        el('li', { class: 'text' }, `While you are LIVE, open your own LIVE page in ${BROWSER} to hear and answer your chat here. Its sound stays muted so it does not echo into your stream.`),
         el('li', { class: 'text' }, 'You must be 18 or over to go LIVE.'),
       ),
       el('ul', null,
@@ -2728,7 +2738,7 @@
     main.append(h2,
       el('h3', null, 'Keys'),
       el('ol', null,
-        el('li', { class: 'text' }, `${HOTKEY} opens or closes this view on any TikTok page. To change the key, go to chrome://extensions/shortcuts.`),
+        el('li', { class: 'text' }, `${HOTKEY} opens or closes this view on any TikTok page. To change the key, ${SHORTCUTS_HOW}.`),
         el('li', { class: 'text' }, `${GOKEY} opens the Go to menu. Press a letter to go there: F For You, O Following, R Friends, E Explore, P my profile, M messages, L watch LIVE, S Studio, V my posts, A analytics, C comments, U upload, G LIVE, T settings, K search. Or use the Up and Down arrows, then Enter.`),
         el('li', { class: 'text' }, 'Escape goes back one step. From the menu, it closes this view.'),
         el('li', { class: 'text' }, 'Each video is a heading, with its caption as a link. Press H to move from video to video, and Enter to open one. On TikTok\'s For You page, the video you reach plays.'),
@@ -3048,7 +3058,7 @@
       if (hadTrouble) pageAnnounce('Access for TikTok got a fix for a TikTok change. If this page still does not work, press F5 to reload it.');
     });
   }
-  // Fallback hotkey, for when Chrome has not registered the shortcut.
+  // Fallback hotkey, for when the browser has not registered the shortcut.
   function onHotkey(e) {
     if (!alive) return;
     if (e.altKey && e.shiftKey && !e.ctrlKey && (e.key === 'V' || e.key === 'v' || e.code === 'KeyV')) {

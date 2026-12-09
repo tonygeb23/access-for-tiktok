@@ -46,7 +46,7 @@ export function loadModel() {
 }
 
 // ---------- silence ----------
-const SILENT_MAIN = `(() => {
+export const SILENT_MAIN = `(() => {
   const mark = () => {
     const d = document.documentElement;
     if (!d) { setTimeout(mark, 5); return; }
@@ -87,7 +87,8 @@ const SILENT_ISOLATED = `(() => {
   return 'stubbed';
 })()`;
 
-// ---------- Chrome ----------
+// ---------- Chrome (and Brave, which is built on it) ----------
+export const BRAVE = 'C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe';
 export function findChrome() {
   return [
     process.env.TTA_CHROME,
@@ -111,6 +112,7 @@ export class Browser {
     const b = new Browser(proc, prof, log, exe);
     const v = await b.send('Browser.getVersion');
     b.version = v.product;
+    b.name = /brave/i.test(exe) ? 'Brave' : /msedge/i.test(exe) ? 'Edge' : 'Chrome';
     return b;
   }
 
@@ -447,3 +449,15 @@ export function watchdog(ms, onFire) {
   t.unref();
   return t;
 }
+
+// --browser=chrome (the default), brave or firefox. Brave runs the Chrome
+// plumbing with Brave's own program; Firefox has its own (lib/firefox.mjs).
+export async function launchBrowser(kind = 'chrome', opts = {}) {
+  kind = String(kind || 'chrome').toLowerCase();
+  if (kind === 'firefox') { const { FirefoxBrowser } = await import('./firefox.mjs'); return FirefoxBrowser.launch(opts); }
+  if (kind === 'brave') { if (!process.env.TTA_CHROME) process.env.TTA_CHROME = BRAVE; if (!existsSync(process.env.TTA_CHROME)) throw new Error('Brave was not found'); }
+  return Browser.launch(opts);
+}
+
+// The same keys, whichever order a browser names them in ("Shift+Alt+V" in Brave).
+export const sameKeys = (a, b) => !!a && !!b && String(a).split('+').sort().join('+') === String(b).split('+').sort().join('+');

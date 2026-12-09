@@ -9,7 +9,7 @@ Please do not open a public issue for a security problem.
 
 Please tell us:
 
-- Which part: the website part (the Chrome extension), the LIVE Studio add-on, the Windows program, or the update files on tgstudios.app.
+- Which part: the website part (the browser extension), the LIVE Studio add-on, the Windows program, or the update files on tgstudios.app.
 - The version.
 - What someone could do with the problem.
 - The steps to show it.

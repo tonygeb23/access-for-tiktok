@@ -11,7 +11,9 @@ TikTok's own privacy policy still covers TikTok's website and TikTok LIVE Studio
 
 This page covers version 0.1.0. If a later version changes any of this, this page changes with it.
 
-## The website part (the Chrome extension)
+## The website part (the browser extension)
+
+This covers it in every browser: Chrome, Brave, Edge and Firefox.
 
 ### Where it runs
 
@@ -32,7 +34,7 @@ It never presses anything on your account by itself. Like, Save, Follow, Post co
 
 ### What it saves on your computer
 
-In Chrome's storage for the extension:
+In the browser's storage for the extension:
 
 - Your settings.
 - Your TikTok @name and display name, so the view can say who is signed in. It is cleared when TikTok says nobody is signed in.
@@ -40,9 +42,9 @@ In Chrome's storage for the extension:
 - The last 20 times a page got no data from TikTok: the time, the page address, and the version numbers. This goes into the problem report.
 - The latest fix list and any news of a new version, from the daily check.
 
-Until Chrome closes, it also keeps a few short notes, such as which place a Go to key is taking you to.
+Until the browser closes, it also keeps a few short notes, such as which place a Go to key is taking you to.
 
-Removing the extension from Chrome deletes all of this.
+Removing the extension from the browser deletes all of this.
 
 ### The clipboard
 
@@ -59,14 +61,16 @@ Access for TikTok writes to the clipboard only when you press a button for it:
    - Like any website, the server sees your internet address, the time, and your browser's name and version.
    - The file can hold an updated list of TikTok's page parts and button names, and news that a new version is out. The list is only names and page parts, never program code.
    - Access for TikTok checks the file with a TG Studios key. If the check fails, the file is ignored.
-3. **Voices, only if you choose one.** LIVE chat is read through NVDA unless you change it. If you choose "With a voice on this computer" and pick a voice marked "online", Chrome sends the chat text to that voice's maker, such as Google, to be spoken. Voices without "online" stay on your computer.
+3. **Voices, only if you choose one.** LIVE chat is read through NVDA unless you change it. If you choose "With a voice on this computer" and pick a voice marked "online", the browser sends the chat text to that voice's maker, such as Google, to be spoken. Voices without "online" stay on your computer.
 4. **Links you press.** "Get the new version", "Download TikTok LIVE Studio" and "Open on TikTok" open a page only when you press them.
 
 Every 30 minutes the extension also looks at its own folder on your computer for new files. That is not a connection: nothing leaves your computer.
 
+In Firefox, the daily file is used only for the list of page parts. Firefox's add-on site updates the extension itself.
+
 There are no analytics, no ads and no crash reports.
 
-### Permissions it asks Chrome for
+### Permissions it asks the browser for
 
 - Storage: to keep what is listed above.
 - Alarms: for the daily check and the 30-minute look at its own folder.

@@ -2,6 +2,15 @@
 
 What changed in each version of Access for TikTok, newest first.
 
+## Not released yet
+
+### TikTok's website (the browser extension)
+
+- A Firefox version, made from the same files. It needs Firefox 140 or later, and will come from Firefox's own add-on site, which keeps it up to date.
+- Tested in Brave: the Chrome download works there as it is.
+- If you turn off the extension's access to TikTok (in Firefox, or "Site access" in Chrome), Alt+Shift+V or the toolbar button asks for it again, instead of doing nothing.
+- Help and settings names the browser you use, and says how to change a key there.
+
 ## 0.1.0, beta (release date to be set)
 
 The first test version.

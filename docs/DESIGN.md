@@ -6,7 +6,7 @@ Access for TikTok makes TikTok work with NVDA. It has three parts.
 
 ## The three parts
 
-- `extension/`: a Chrome extension for TikTok's website. It adds an accessible view on top of any TikTok page (Alt+Shift+V), and fixes TikTok's own pages underneath.
+- `extension/`: a browser extension for TikTok's website, for Chrome and Brave as it is. `tools/build_firefox.py` makes the Firefox version from the same files; only its manifest differs (an event page instead of a service worker, and Firefox's add-on id). It adds an accessible view on top of any TikTok page (Alt+Shift+V), and fixes TikTok's own pages underneath.
 - `app/`: the Windows program and installer, in Python and wxPython. It checks for NVDA and Chrome, puts the extension folder in place, walks you through adding it to Chrome, installs the LIVE Studio add-on, and updates itself.
 - `livestudio/`: the NVDA add-on "Access for TikTok LIVE Studio". TikTok LIVE Studio is a desktop program, not a web page, so it needs an NVDA add-on rather than an extension.
 

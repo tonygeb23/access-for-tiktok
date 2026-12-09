@@ -63,7 +63,7 @@ These tests are silent: nothing is spoken aloud, and nothing signs in. Run the f
 
 A saved LIVE Studio screen holds the streamer's own account, title and chat. Saved screens are never added to this repository: `livestudio/dumps/` is ignored for that reason. The tool that saves them is not public yet; if you need a screen saved, open an issue and say which screen changed.
 
-`tests/e2e.mjs` and `tests/health.mjs` are different. They open TikTok's public pages in a separate, muted, signed-out Chrome. Run them only when you mean to visit TikTok.
+`tests/e2e.mjs` and `tests/health.mjs` are different. They open TikTok's public pages in a separate, muted, signed-out Chrome. Run them only when you mean to visit TikTok. `node tests/e2e.mjs --browser=brave` or `--browser=firefox` runs the same checks in Brave or Firefox. For Firefox, `python tools/build_firefox.py` makes the Firefox version in `dist/firefox`.
 
 ## The rules of this project
 
